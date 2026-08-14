@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>澳門愛國愛澳及革命抗戰文化資源研學路線</title>
+    <meta
+      name="description"
+      content="澳門愛國愛澳及革命抗戰文化資源研學路線網站，呈現研學主線、點位導覽、互動地圖與詳情內容。"
+    />
+    <meta property="og:title" content="澳門愛國愛澳及革命抗戰文化資源研學路線" />
+    <meta
+      property="og:description"
+      content="以互動地圖與點位詳情方式，呈現澳門愛國愛澳及革命抗戰文化資源研學路線。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_HK" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="page-home">
+    <div class="page-shell">
+      <header class="hero hero-refined">
+        <div class="hero-copy hero-copy-refined">
+          <h1>澳門愛國愛澳及革命抗戰文化資源研學路線</h1>
+          <p class="hero-intro hero-intro-refined">
+            這條研學主線以澳門半島的城市空間為閱讀入口，從入澳口岸、晚清危機、
+            革命抗戰、思想啟蒙，一路延展至回歸後的制度秩序與愛國愛澳傳承。參與者將在具體場域中，
+            看見澳門如何嵌入中國近代以來的歷史轉折，也在步行與停留之中，重新理解這座城市與國家記憶之間的關係。
+          </p>
+        </div>
+      </header>
+
+      <main class="content-grid">
+        <section class="content-panel">
+          <div class="overview-card stop-directory">
+            <div id="stop-list" class="stop-list"></div>
+          </div>
+        </section>
+
+        <aside class="map-panel">
+          <div class="map-frame map-frame-refined">
+            <div class="map-toolbar map-toolbar-refined">
+              <button id="reset-map" class="ghost-button" type="button">
+                返回全圖
+              </button>
+            </div>
+            <div id="map" class="map-canvas" aria-label="澳門研學路線地圖"></div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="./route-data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
