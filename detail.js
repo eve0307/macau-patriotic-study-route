@@ -38,17 +38,18 @@
     .map((text) => `<p>${text}</p>`)
     .join("");
 
-  const infoRows = [
-    { label: "所屬段落", value: data.segments.find((item) => item.id === stop.segmentId)?.title || "未分類段落" },
-    { label: "點位性質", value: stop.category },
-    { label: "研學位置", value: `第 ${stop.order} 站，共 ${data.routeOrder.length} 站` },
-    { label: "媒體素材", value: "影片、照片與地圖標註後續補充" },
-  ]
+  const infoRows = (stop.detailTable || [
+    { label: "歷史性質", value: stop.category },
+    { label: "開設時間", value: "待補充" },
+    { label: "歷史地址", value: "待補充" },
+    { label: "相關人物", value: "待補充" },
+    { label: "介紹", value: stop.intro || stop.detailLead || "待補充" },
+  ])
     .map(
       (item) => `
         <div class="detail-info-row">
           <span>${item.label}</span>
-          <strong>${item.value}</strong>
+          <div class="detail-info-value">${item.value}</div>
         </div>
       `
     )

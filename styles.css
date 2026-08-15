@@ -836,9 +836,11 @@ a {
   color: var(--muted);
 }
 
-.detail-info-row strong {
+.detail-info-value {
   font-family: "Noto Sans TC", sans-serif;
   color: var(--ink);
+  line-height: 1.85;
+  font-weight: 400;
 }
 
 .detail-section-list {
