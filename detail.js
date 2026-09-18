@@ -12,20 +12,10 @@
   const nextStop = sortedStops[currentIndex + 1] || null;
   const detailImages = stop.detailImages || [];
   const mediaVideo = stop.mediaVideo || "";
-  const isJinghu = stop.id === "kiang-wu-hospital-museum";
-  const isZhengHouse = stop.id === "zheng-family-house";
-  document.body.classList.toggle("detail-stop-jinghu", isJinghu);
-  document.body.classList.toggle("detail-stop-zheng", isZhengHouse);
-  if (isJinghu) {
-    document.body.style.setProperty(
-      "--detail-spot-image",
-      'url("./assets/jinghu/background.jpg")'
-    );
-  } else if (isZhengHouse) {
-    document.body.style.setProperty(
-      "--detail-spot-image",
-      'url("./assets/zheng/background.jpg")'
-    );
+  const backgroundImage = stop.backgroundImage || "";
+  document.body.classList.toggle("has-spot-background", Boolean(backgroundImage));
+  if (backgroundImage) {
+    document.body.style.setProperty("--detail-spot-image", `url("${backgroundImage}")`);
   } else {
     document.body.style.removeProperty("--detail-spot-image");
   }
@@ -47,20 +37,21 @@
   ])
     .map(
       (item) => `
-        <div class="detail-info-row">
-          <span>${item.label}</span>
-          <div class="detail-info-value">${item.value}</div>
+        <div class="detail-info-row" role="row">
+          <span role="rowheader">${item.label}</span>
+          <div class="detail-info-value" role="cell">${item.value}</div>
         </div>
       `
     )
     .join("");
 
-  const childSections = stop.children
+  const childSections = (stop.bodySections || [])
     .map(
       (child) => `
         <article class="detail-section-item">
-          <h3>${child.title}</h3>
-          <p>${child.summary}</p>
+          <h3>${child.heading}</h3>
+          ${child.paragraphs.map(p => `<p>${p}</p>`).join("")}
+          ${child.items.length ? `<ul>${child.items.map(p => `<li>${p}</li>`).join("")}</ul>` : ""}
         </article>
       `
     )
@@ -83,7 +74,7 @@
     .map((item, index) => {
       if (item.type === "video") {
         return `
-          <button class="media-thumb media-thumb-video${index === 0 ? " is-active" : ""}" type="button" data-media-index="${index}" data-media-type="video">
+          <button class="media-thumb media-thumb-video${index === 0 ? " is-active" : ""}" type="button" data-media-index="${index}" data-media-type="video" aria-label="播放${stop.title}點位影片">
             <video class="media-thumb-video-preview" muted playsinline preload="metadata">
               <source src="${item.src}" type="video/mp4" />
             </video>
@@ -122,11 +113,10 @@
     .join("");
 
   content.innerHTML = `
-    <a class="detail-home-link" href="./index.html">返回路線總覽</a>
+    <a class="detail-home-link" href="./route.html">← 返回研學路線</a>
     <section class="detail-layout">
       <div class="detail-main">
-        ${isJinghu ? '<div class="detail-hero-banner detail-hero-banner-jinghu" aria-hidden="true"></div>' : ""}
-        ${isZhengHouse ? '<div class="detail-hero-banner detail-hero-banner-zheng" aria-hidden="true"></div>' : ""}
+        ${backgroundImage ? `<div class="detail-hero-banner detail-hero-banner-generic" role="img" aria-label="${stop.title}背景圖"></div>` : ""}
         <div class="detail-media-stage" id="detail-media-stage">
           ${
             mediaVideo
@@ -134,7 +124,7 @@
           <div class="detail-stage-card is-video" data-stage="video">
             <div class="media-chip">點位影片</div>
             <div class="media-stage-inner media-stage-inner-video">
-              <video id="detail-video" class="detail-video" autoplay controls playsinline preload="metadata">
+              <video id="detail-video" class="detail-video" controls playsinline preload="metadata">
                 <source src="${mediaVideo}" type="video/mp4" />
               </video>
             </div>
@@ -170,7 +160,7 @@
             ${introParagraphs}
           </div>
 
-          <div class="detail-info-table">
+          <div class="detail-info-table" role="table" aria-label="基本資料">
             ${infoRows}
           </div>
 
@@ -205,16 +195,19 @@
     </section>
   `;
 
+  if (window.L) {
   const detailMap = L.map("detail-map", {
-    zoomControl: true,
+    zoomControl: false,
     scrollWheelZoom: true,
     attributionControl: true,
   }).setView(stop.location, stop.focusZoom || 16.6);
+  L.control.zoom({zoomInTitle:"放大地圖",zoomOutTitle:"縮小地圖"}).addTo(detailMap);
 
   L.tileLayer(data.map.tileUrl, {
     attribution: data.map.tileAttribution,
     subdomains: "abcd",
     maxZoom: 20,
+    maxNativeZoom: 19,
   }).addTo(detailMap);
 
   const routePoints = data.routeOrder.map((id) => sortedStops.find((item) => item.id === id)?.location).filter(Boolean);
@@ -239,8 +232,12 @@
         direction: "center",
         className: isActive ? "detail-map-label active" : "detail-map-label",
       })
+      .on("click", () => { location.href = `./detail.html?stop=${encodeURIComponent(item.id)}`; })
       .addTo(detailMap);
   });
+  } else {
+    document.getElementById("detail-map").innerHTML = '<p class="map-caption">地圖暫時未能載入，請檢查網絡連線。</p>';
+  }
 
   const currentThumbs = Array.from(document.querySelectorAll(".media-thumb"));
   const mainImage = document.getElementById("detail-main-image");
@@ -254,6 +251,7 @@
     if (videoStage) {
       videoStage.hidden = mode !== "video";
     }
+    if (mode !== "video" && videoEl) videoEl.pause();
     if (photoStage) {
       photoStage.hidden = mode !== "photo";
     }
@@ -315,7 +313,6 @@
         renderStage(1);
       }
     });
-    videoEl.play().catch(() => {});
   } else {
     renderStage(0);
   }

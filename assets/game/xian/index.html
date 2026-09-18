@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>補全《保衛黃河》｜冼星海紀念館互動原型</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="xian-single">
+  <main class="shell score-shell">
+    <header class="score-header">
+      <div>
+        <p class="prototype-tag">冼星海紀念館 · 節奏互動</p>
+        <h1>補全《保衛黃河》</h1>
+        <p class="score-byline">光未然詞　冼星海曲</p>
+      </div>
+      <p class="score-intro">聽一遍熟悉的旋律，把下方兩個音符拖回樂譜中的空位。</p>
+    </header>
+
+    <section class="single-score-card" aria-labelledby="score-title">
+      <div class="audio-bar">
+        <button class="round-play" id="audio-toggle" type="button" aria-label="播放《保衛黃河》">
+          <span class="play-icon" aria-hidden="true">▶</span>
+          <span id="audio-label">播放音樂</span>
+        </button>
+        <div class="audio-track" aria-hidden="true"><i id="audio-progress"></i></div>
+        <time id="audio-time">00:00 / 00:24</time>
+      </div>
+      <audio id="xian-audio" preload="metadata" src="./baowei-huanghe.mp3"></audio>
+
+      <div class="score-heading">
+        <div class="score-heading-copy"><p class="eyebrow">教學重繪樂譜</p><p id="score-title" class="score-quotation">但是，中華民族的兒女啊！誰願意像豬羊一般任人宰割？<br>我們要抱定必勝的決心，保衛黃河，保衛華北，保衛全中國！</p></div>
+        <p class="score-hint">播放時，當前歌詞與對應小節會同步亮起。</p>
+      </div>
+
+      <div class="score-grid" id="interactive-score">
+        <article class="score-measure" data-start="0.00" data-end="1.12">
+          <div class="staff" aria-label="風在吼">
+            <span class="clef">𝄞</span>
+            <span class="music-note" style="--x:31%;--y:44%"></span>
+            <button class="note-target" style="--x:52%;--y:34%" data-accept="note-a" aria-label="第一個音符空位"></button>
+            <span class="music-note half" style="--x:75%;--y:24%"></span>
+          </div>
+          <div class="number-line"><span>1</span><span class="number-blank">＿</span><span>5 —</span></div>
+          <p class="lyric">風　在　吼！</p>
+        </article>
+
+        <article class="score-measure" data-start="1.12" data-end="3.00">
+          <div class="staff" aria-label="馬在叫"><span class="music-note" style="--x:24%;--y:44%"></span><span class="music-note" style="--x:49%;--y:34%"></span><span class="music-note half" style="--x:76%;--y:24%"></span></div>
+          <div class="number-line"><span>1</span><span>3</span><span>5 —</span></div><p class="lyric">馬　在　叫！</p>
+        </article>
+
+        <article class="score-measure" data-start="3.00" data-end="4.20">
+          <div class="staff" aria-label="黃河在咆哮"><span class="music-note eighth" style="--x:15%;--y:34%"></span><span class="music-note eighth" style="--x:31%;--y:34%"></span><span class="music-note" style="--x:48%;--y:24%"></span><span class="music-note" style="--x:66%;--y:14%"></span><span class="music-note" style="--x:83%;--y:14%"></span></div>
+          <div class="number-line five"><span>3</span><span>3</span><span>5</span><span>1̇</span><span>1̇</span></div><p class="lyric">黃　河　在　咆　哮！</p>
+        </article>
+
+        <article class="score-measure" data-start="4.20" data-end="6.05">
+          <div class="staff" aria-label="黃河在咆哮"><span class="music-note eighth" style="--x:15%;--y:34%"></span><span class="music-note eighth" style="--x:31%;--y:34%"></span><span class="music-note" style="--x:48%;--y:24%"></span><span class="music-note" style="--x:66%;--y:14%"></span><span class="music-note" style="--x:83%;--y:14%"></span></div>
+          <div class="number-line five"><span>3</span><span>3</span><span>5</span><span>1̇</span><span>1̇</span></div><p class="lyric">黃　河　在　咆　哮！</p>
+        </article>
+
+        <article class="score-measure" data-start="6.05" data-end="7.19">
+          <div class="staff" aria-label="河西山岡萬丈高"><span class="music-note eighth" style="--x:12%;--y:19%"></span><span class="music-note eighth" style="--x:25%;--y:19%"></span><span class="music-note" style="--x:40%;--y:39%"></span><span class="music-note" style="--x:56%;--y:49%"></span><span class="music-note" style="--x:70%;--y:49%"></span><span class="music-note" style="--x:85%;--y:24%"></span></div>
+          <div class="number-line six"><span>6</span><span>6</span><span>4</span><span>2</span><span>2</span><span>5</span></div><p class="lyric">河西山岡萬丈高</p>
+        </article>
+
+        <article class="score-measure" data-start="7.19" data-end="9.08">
+          <div class="staff" aria-label="河東河北高粱熟了"><span class="music-note eighth" style="--x:10%;--y:24%"></span><span class="music-note eighth" style="--x:23%;--y:44%"></span><span class="music-note eighth" style="--x:36%;--y:24%"></span><span class="music-note eighth" style="--x:49%;--y:29%"></span><span class="music-note eighth" style="--x:62%;--y:34%"></span><span class="music-note eighth" style="--x:75%;--y:39%"></span><span class="music-note" style="--x:88%;--y:34%"></span></div>
+          <div class="number-line seven"><span>5</span><span>1</span><span>5</span><span>4</span><span>3</span><span>2</span><span>3</span></div><p class="lyric">河東河北高粱熟了</p>
+        </article>
+
+        <article class="score-measure wide" data-start="9.08" data-end="13.01">
+          <div class="staff" aria-label="萬山叢中，抗日英雄真不少"><span class="music-note eighth" style="--x:8%;--y:19%"></span><span class="music-note eighth" style="--x:18%;--y:29%"></span><span class="music-note eighth" style="--x:28%;--y:34%"></span><span class="music-note eighth" style="--x:38%;--y:44%"></span><span class="music-note" style="--x:50%;--y:24%"></span><span class="music-note eighth" style="--x:62%;--y:34%"></span><span class="music-note eighth" style="--x:72%;--y:29%"></span><span class="music-note eighth" style="--x:82%;--y:24%"></span><span class="music-note" style="--x:92%;--y:14%"></span></div>
+          <div class="number-line nine"><span>6</span><span>5</span><span>3</span><span>2</span><span>5</span><span>3</span><span>5</span><span>6</span><span>1̇</span></div><p class="lyric">萬山叢中，抗日英雄真不少</p>
+        </article>
+
+        <article class="score-measure wide" data-start="13.01" data-end="16.14">
+          <div class="staff" aria-label="青紗帳裡，游擊健兒逞英豪"><span class="music-note eighth" style="--x:8%;--y:29%"></span><span class="music-note eighth" style="--x:18%;--y:34%"></span><span class="music-note eighth" style="--x:28%;--y:24%"></span><span class="music-note eighth" style="--x:38%;--y:14%"></span><span class="music-note" style="--x:50%;--y:24%"></span><span class="music-note eighth" style="--x:62%;--y:29%"></span><span class="music-note eighth" style="--x:72%;--y:19%"></span><span class="music-note eighth" style="--x:82%;--y:24%"></span><span class="music-note" style="--x:92%;--y:14%"></span></div>
+          <div class="number-line nine"><span>5</span><span>3</span><span>6</span><span>1̇</span><span>5</span><span>3</span><span>5</span><span>6</span><span>1̇</span></div><p class="lyric">青紗帳裡，游擊健兒逞英豪！</p>
+        </article>
+
+        <article class="score-measure" data-start="16.14" data-end="17.24">
+          <div class="staff" aria-label="端起了土槍洋槍"><span class="music-note eighth" style="--x:13%;--y:24%"></span><span class="music-note eighth" style="--x:27%;--y:34%"></span><span class="music-note eighth" style="--x:41%;--y:24%"></span><span class="music-note eighth" style="--x:55%;--y:14%"></span><span class="music-note" style="--x:72%;--y:24%"></span><span class="music-note" style="--x:87%;--y:14%"></span></div>
+          <div class="number-line six"><span>5</span><span>3</span><span>5</span><span>1̇</span><span>5</span><span>1̇</span></div><p class="lyric">端起了土槍洋槍！</p>
+        </article>
+
+        <article class="score-measure" data-start="17.24" data-end="19.10">
+          <div class="staff" aria-label="揮動著大刀長矛"><span class="music-note eighth" style="--x:13%;--y:29%"></span><span class="music-note eighth" style="--x:27%;--y:34%"></span><span class="music-note eighth" style="--x:41%;--y:24%"></span><span class="music-note eighth" style="--x:55%;--y:14%"></span><span class="music-note" style="--x:72%;--y:19%"></span><span class="music-note" style="--x:87%;--y:14%"></span></div>
+          <div class="number-line six"><span>5</span><span>3</span><span>6</span><span>1̇</span><span>6</span><span>1̇</span></div><p class="lyric">揮動著大刀長矛！</p>
+        </article>
+
+        <article class="score-measure" data-start="19.10" data-end="20.20">
+          <div class="staff" aria-label="保衛家鄉"><span class="music-note eighth" style="--x:22%;--y:24%"></span><span class="music-note eighth" style="--x:40%;--y:14%"></span><span class="music-note" style="--x:60%;--y:24%"></span><span class="music-note" style="--x:80%;--y:14%"></span></div>
+          <div class="number-line four"><span>5</span><span>1̇</span><span>5</span><span>1̇</span></div><p class="lyric">保衛家鄉，</p>
+        </article>
+
+        <article class="score-measure final-measure wide" data-start="20.20" data-end="23.16">
+          <div class="staff" aria-label="保衛黃河，保衛華北，保衛全中國"><span class="music-note" style="--x:10%;--y:24%"></span><span class="music-note" style="--x:22%;--y:14%"></span><span class="music-note" style="--x:36%;--y:24%"></span><span class="music-note" style="--x:50%;--y:14%"></span><span class="music-note" style="--x:64%;--y:24%"></span><span class="music-note" style="--x:76%;--y:14%"></span><button class="note-target" style="--x:89%;--y:4%" data-accept="note-b" aria-label="第二個音符空位"></button></div>
+          <div class="number-line seven"><span>5</span><span>1̇</span><span>5</span><span>1̇</span><span>5</span><span>1̇</span><span class="number-blank">＿</span></div><p class="lyric">保衛黃河，保衛華北，保衛全中國！</p>
+        </article>
+      </div>
+
+      <div class="note-tray" aria-label="待放回的音符">
+        <div><p class="tray-title">把兩個音符放回樂譜</p><p class="tray-help">可以拖曳，也可以先點音符、再點空位。</p></div>
+        <button class="draggable-note" data-note="note-a" type="button" aria-label="音符三"><span class="mini-staff"><i class="mini-note note-mid"></i></span><b>3</b></button>
+        <button class="draggable-note" data-note="note-b" type="button" aria-label="高音一"><span class="mini-staff"><i class="mini-note note-high"></i></span><b>1̇</b></button>
+      </div>
+
+      <p class="drop-feedback" id="drop-feedback" aria-live="polite">還有兩個音符等待歸位。</p>
+
+      <section class="score-complete" id="score-complete" hidden>
+        <div><p class="eyebrow">樂譜已完整</p><h2>再次聽見《保衛黃河》</h2><p>兩個音符已回到旋律中。歌聲由「風在吼」一路匯聚，直至共同唱出「保衛全中國」。</p><p class="reward-copy">恭喜你完成《保衛黃河》樂譜補全互動！一起欣賞冼星海紀念館的主題徽章設計。</p><div class="action-row"><button class="button" id="replay-complete" type="button">再次播放</button><button class="button secondary" id="reset-score" type="button">重新體驗</button></div></div>
+        <img src="./badge.png" alt="冼星海紀念館互動完成徽章">
+      </section>
+
+      <p class="source-note">本頁樂譜為教學重繪，供旋律聆聽與音符補全體驗使用。</p>
+    </section>
+  </main>
+  <script src="./xian.js"></script>
+  <script>
+    const gameMain = document.querySelector('main');
+    const sendHeight = () => parent.postMessage({type:'xian-frame-height',height:Math.ceil(gameMain.getBoundingClientRect().height)+4},location.origin);
+    new ResizeObserver(sendHeight).observe(gameMain);
+    window.addEventListener('load',sendHeight);
+  </script>
+</body>
+</html>

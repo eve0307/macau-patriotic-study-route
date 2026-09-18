@@ -1,73 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>澳門愛國愛澳及革命抗戰文化資源研學路線</title>
-    <meta
-      name="description"
-      content="澳門愛國愛澳及革命抗戰文化資源研學路線網站，呈現研學主線、點位導覽、互動地圖與詳情內容。"
-    />
-    <meta property="og:title" content="澳門愛國愛澳及革命抗戰文化資源研學路線" />
-    <meta
-      property="og:description"
-      content="以互動地圖與點位詳情方式，呈現澳門愛國愛澳及革命抗戰文化資源研學路線。"
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="zh_HK" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"
-      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-      crossorigin=""
-    />
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body class="page-home">
-    <div class="page-shell">
-      <header class="hero hero-refined">
-        <div class="hero-copy hero-copy-refined">
-          <h1>澳門愛國愛澳及革命抗戰文化資源研學路線</h1>
-          <p class="hero-intro hero-intro-refined">
-            這條研學主線以澳門半島的城市空間為閱讀入口，從入澳口岸、晚清危機、
-            革命抗戰、思想啟蒙，一路延展至回歸後的制度秩序與愛國愛澳傳承。參與者將在具體場域中，
-            看見澳門如何嵌入中國近代以來的歷史轉折，也在步行與停留之中，重新理解這座城市與國家記憶之間的關係。
-          </p>
-        </div>
-      </header>
-
-      <main class="content-grid">
-        <section class="content-panel">
-          <div class="overview-card stop-directory">
-            <div id="stop-list" class="stop-list"></div>
-          </div>
-        </section>
-
-        <aside class="map-panel">
-          <div class="map-frame map-frame-refined">
-            <div class="map-toolbar map-toolbar-refined">
-              <button id="reset-map" class="ghost-button" type="button">
-                返回全圖
-              </button>
-            </div>
-            <div id="map" class="map-canvas" aria-label="澳門研學路線地圖"></div>
-          </div>
-        </aside>
-      </main>
-    </div>
-
-    <script
-      src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"
-      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-      crossorigin=""
-    ></script>
-    <script src="./route-data.js"></script>
-    <script src="./app.js"></script>
-  </body>
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>澳門愛國愛澳及革命抗戰文化資源研學路線</title>
+  <meta name="description" content="循著澳門的城市空間、人物足跡與文物檔案，閱讀主權、富強救國、革命抗戰與愛國愛澳傳承。">
+  <link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./site.css">
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+  <main class="site-shell">
+    <section class="home-hero">
+      <div class="home-hero-copy">
+        <p class="eyebrow">城市足跡 · 家國記憶</p>
+        <h1>澳門愛國愛澳及革命抗戰<br class="desktop-break">文化資源研學路線</h1>
+        <p class="home-deck">在小城的街巷之間，<br>讀懂與國家相連的歷史。</p>
+        <p>澳門的歷史，不只寫在城門與建築之中，也留在一段旋律、一張家庭照片、一份診療廣告與一件回歸賀禮裡。它們記錄著人們如何在民族危難中守護主權、尋求富強、投身抗戰，也記錄這座城市如何以醫療、慈善、知識與文化，回應國家的命運。</p>
+        <a class="site-button" href="./route.html">探索研學路線 <span aria-hidden="true">↗</span></a>
+      </div>
+      <figure class="home-hero-image">
+        <img src="./assets/backgrounds/zheng-family-house.jpg" alt="鄭家大屋的建築與院落">
+        <figcaption><span>澳門 · 鄭家大屋</span><span>由城市走進歷史</span></figcaption>
+      </figure>
+    </section>
+    <section class="home-about">
+      <p class="eyebrow">關於研學路線</p>
+      <h2>以地方為入口，以家國為視野</h2>
+      <p>從關閘與蓮峰廟的主權記憶，到冼星海的抗戰歌聲、葉挺一家的澳門歲月；從鏡湖的救護、孫中山的行醫與同善堂的戰時救濟，到鄭觀應的富強救國思想，再走向《澳門基本法》與回歸賀禮，十個點位串聯起澳門與國家彼此交織的歷史。</p>
+      <p>這條路線並非一部按年代順讀的歷史，而是一條循城市空間展開的資源總線。各站以人物、事件、檔案和文物互相連接；已消失的診所與報館，也能透過留存的史料重新被看見。澳門本地學生、內地及國際文化訪客，都可以在步行、觀察與思考之中，找到理解城市與國家的入口。</p>
+      <div class="theme-grid">
+        <article><span>01</span><h3>主權與守護</h3><p>從關隘、巡閱與禁煙，理解國家治理如何進入澳門的地方生活。</p></article>
+        <article><span>02</span><h3>革命與救亡</h3><p>從歌聲、家庭、診室和慈善網絡，看見民族危難中的不同擔當。</p></article>
+        <article><span>03</span><h3>思想與自強</h3><p>從行醫、報刊與《盛世危言》，追尋近代中國尋求變革的道路。</p></article>
+        <article><span>04</span><h3>回歸與傳承</h3><p>從制度、工藝與青年教育，理解愛國愛澳如何由歷史延續至當代。</p></article>
+      </div>
+    </section>
+    <section class="home-directory">
+      <div class="section-heading"><div><p class="eyebrow">十站 · 一條資源總線</p><h2>沿著澳門，閱讀家國</h2></div><a href="./route.html">查看互動地圖 ↗</a></div>
+      <div id="home-stops" class="home-stops"></div>
+    </section>
+    <section class="explore-strip">
+      <a href="./gallery.html"><span>相片廊</span><p>以影像細讀城市空間</p><b aria-hidden="true">↗</b></a>
+      <a href="./videos.html"><span>影片廊</span><p>循點位觀看歷史故事</p><b aria-hidden="true">↗</b></a>
+      <a href="./games.html"><span>互動遊戲</span><p>再次聽見《保衛黃河》</p><b aria-hidden="true">↗</b></a>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="./route-data.js"></script><script src="./site.js"></script>
+</body>
 </html>

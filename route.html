@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>研學路線｜澳門愛國愛澳</title>
+  <meta name="description" content="十個研學點位與互動地圖，從主權記憶、革命抗戰、醫療慈善與富強救國，走向回歸與青年傳承。">
+  <link rel="stylesheet" href="./assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./site.css">
+</head>
+<body class="page-home page-route" data-page="route">
+  <div id="site-header"></div>
+  <div class="page-shell">
+    <header class="hero hero-refined"><div class="hero-copy hero-copy-refined">
+      <p class="eyebrow">城市空間 · 人物足跡 · 文物證據</p><h1>研學路線</h1>
+      <p class="hero-intro hero-intro-refined">十個點位依城市空間串聯，從入澳門戶與主權記憶，走向革命抗戰、醫療慈善、富強救國思想，再延展至回歸後的制度秩序與愛國愛澳傳承。這是一條可分段探索的資源總線，不必一次走完；鄰近點位以步行為主，較遠段落可配合旅行巴士。</p>
+    </div></header>
+    <main class="content-grid">
+      <section class="content-panel" aria-label="十個研學點位"><div class="overview-card stop-directory"><div id="stop-list" class="stop-list"></div></div></section>
+      <aside class="map-panel"><div class="map-frame map-frame-refined">
+        <div class="map-toolbar map-toolbar-refined"><span>點選地圖標記，探索各站</span><button id="reset-map" class="ghost-button" type="button">返回全圖</button></div>
+        <div id="map" class="map-canvas" aria-label="澳門研學路線互動地圖"></div>
+        <p class="map-caption">虛線僅示意點位順序，並非實際步行或行車導航路徑。參觀前請查閱場館最新開放及團體預約安排。</p>
+      </div></aside>
+    </main>
+  </div>
+  <div id="site-footer"></div>
+  <script src="./assets/vendor/leaflet/leaflet.js"></script>
+  <script src="./route-data.js"></script><script src="./site.js"></script><script src="./app.js"></script>
+</body>
+</html>

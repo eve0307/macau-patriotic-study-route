@@ -6,19 +6,31 @@
   const stopListEl = document.getElementById("stop-list");
   const resetButton = document.getElementById("reset-map");
 
+  if (!window.L) {
+    stopListEl.innerHTML = data.routeOrder.map(id => {
+      const s = stopMap.get(id);
+      return `<a class="stop-card" href="./detail.html?stop=${s.id}"><div class="stop-order">${s.order}</div><div class="stop-copy"><h3>${s.title}</h3><p class="stop-summary">${s.cardSummary}</p><div class="stop-gallery">${s.homeImages.map(src => `<figure class="stop-gallery-photo"><img src="${src}" alt="${s.title}" loading="lazy"></figure>`).join("")}</div></div></a>`;
+    }).join("");
+    document.getElementById("map").innerHTML = '<p class="map-caption">地圖暫時未能載入，請檢查網絡連線。仍可點選左側點位閱讀故事。</p>';
+    resetButton.disabled = true;
+    return;
+  }
+
   const map = L.map("map", {
-    zoomControl: true,
+    zoomControl: false,
     scrollWheelZoom: true,
     attributionControl: true,
     fadeAnimation: true,
     zoomAnimation: true,
     markerZoomAnimation: true,
   }).setView(data.map.initialView.center, data.map.initialView.zoom);
+  L.control.zoom({zoomInTitle:"放大地圖",zoomOutTitle:"縮小地圖"}).addTo(map);
 
   L.tileLayer(data.map.tileUrl, {
     attribution: data.map.tileAttribution,
     subdomains: "abcd",
     maxZoom: 20,
+    maxNativeZoom: 19,
   }).addTo(map);
 
   const routePoints = data.routeOrder.map((id) => stopMap.get(id).location);
@@ -62,10 +74,15 @@
     }).addTo(markerLayer);
 
     const numberIcon = L.marker(stop.location, {
-      interactive: false,
+      interactive: true,
       zIndexOffset: 1000,
       icon: buildNumberIcon(stop.order, false),
     }).addTo(markerLayer);
+
+    marker.bindTooltip(`${stop.order}. ${stop.title}`);
+    marker.on("click", () => openDetail(stopId));
+    numberIcon.bindTooltip(`${stop.order}. ${stop.title}`);
+    numberIcon.on("click", () => openDetail(stopId));
 
     markers.set(stopId, { marker, numberIcon });
   });
@@ -186,12 +203,6 @@
   resetButton.addEventListener("click", () => {
     window.clearTimeout(hoverTimer);
     setActiveStop(null);
-  });
-
-  map.on("click", () => {
-    if (activeStopId) {
-      openDetail(activeStopId);
-    }
   });
 
   refreshMarkerState(null);
